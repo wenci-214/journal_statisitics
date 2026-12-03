@@ -1,0 +1,102 @@
+
+/*顏色變數*/
+:root{
+    --bg: #ffecf1;
+    --ink: #3a1f4a;
+    --teal: #187b76;
+    --yellow: #ffdb70;
+    --pink: #ffb3d1;
+    --green: #a8e6cf;
+}
+/*框線與內距算在元件總高內 避免超出螢幕*/
+*{box-sizing: border-box;}
+
+/*預設樣式*/
+body {
+    margin: 0;  /*消除瀏覽器預設留白*/
+    background: var(--bg); 
+    color: var(--ink);
+}
+
+/**/
+header {
+    background: #fff;
+    display: flex;  /*彈性排版*/
+    justify-content: space-between;  /*負責決定子元素在左右方向上的分配 子元素靠左右*/
+    padding: 14px 24px;
+}
+
+/*
+.brand 主標題樣式
+.brand small brand中的<small>標籤樣式
+nav a 導覽列所有連結外觀
+nav a.ative 目前所在頁面的高亮外觀
+*/
+.brand { font-weight: 900; font-size: 20px; color: var(--ink); text-decoration: none; }
+.brand small { font-size: 11px; color: var(--teal); }
+nav a { padding: 6px 16px; border-radius: 99px; color: var(--ink); text-decoration: none; }
+nav a.active { background: #d8f3ef; border: 2px solid var(--ink); }
+
+/*<main>標籤 版面寬度與置中留白*/
+main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
+.hero { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; }
+.hero h1 { font-size: 56px; margin: 6px 0 22px; }
+.range { color: var(--teal); font-size: 12px; font-weight: 700; }
+
+/*
+移除 <a> 標籤預設的底線
+畫上一圈 2.5px 粗的 --ink
+設定極大圓角
+box-shadow 
+0（水平偏移）：陰影不往左右偏。
+4px（垂直偏移）：陰影往下推出 4px。
+0（模糊半徑）：模糊度為 0，代表陰影完全不暈開、邊緣銳利。
+var(--ink)（陰影顏色）：跟外框同色，看起來就像按鈕本身有 4px 的厚度
+*/
+.btn {
+  display: inline-block;
+  background: var(--teal);
+  color: #fff;
+  text-decoration: none;
+  border: 2.5px solid var(--ink);
+  border-radius: 99px;
+  padding: 10px 24px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 400px; }
+.stat { border: 2.5px solid var(--ink); border-radius: 14px; padding: 12px 16px; box-shadow: 0 4px 0 var(--ink); }
+.stat b { display: block; font-size: 32px; }
+.s1 { background: var(--pink);   transform: rotate(-3deg); }
+.s2 { background: var(--yellow); transform: rotate(3deg); }
+.s3 { background: var(--green);  grid-column: 1 / 3; 
+    display: flex;
+    align-items: baseline;        /* 讓大字與小字的底部文字線對齊 */
+    gap: 12px;
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 36px 0 18px;
+}
+.list-head i {
+  flex: 1;                         /* 撐滿中間的空間 */
+  border-top: 4px dotted var(--ink);
+}
+
+.journals { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.jcard {
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--ink);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.jcard strong { display: block; font-size: 18px; }
+.jcard small { color: #8a6aa0; }

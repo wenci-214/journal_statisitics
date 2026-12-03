@@ -1,0 +1,54 @@
+{
+    "yearRange": [2005, 2025], 
+    "countries": {
+        "US": "美國", 
+        "DE": "德國", 
+        "CN": "中國"
+    },
+    "journals": [
+        {
+            "id": "TALG",
+            "fullname": "ACM Transactions on Algorithms",
+            "TOP 3":{
+                "2025": [["US", 22], ["CN", 15], ["DE", 10]],
+                "2024": [["DE", 15], ["US", 10], ["CN", 6]]
+            }
+        },
+        {
+            "id": "Algorithmica",
+            "fullname": "Algorithmica",
+            "TOP 3":{
+                
+            }
+        },
+        {
+            "id": "IC",
+            "fullname": "Information and Computation",
+            "TOP 3":{
+                
+            }
+        },
+        {
+            "id": "JCSS",
+            "fullname": "Journal of Computer and System Science",
+            "TOP 3":{
+                
+            }
+        },
+        {
+            "id": "JCAM",
+            "fullname": "Journal of the ACM",
+            "TOP 3":{
+                
+            }
+        },
+        {
+            "id": "SICOMP",
+            "fullname": "SIAM Journal on Computing",
+            "TOP 3":{
+                
+            }
+        }
+    ]
+    
+}

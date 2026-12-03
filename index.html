@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8"> 
+        <meta name="viewport" contant="width=device-width, initial-scale=1.0">
+        <title>journal_statisitics</title>
+        <link rel="Stylesheet" href="index_style.css">
+        
+    </head>
+    <body>
+        <!--頂部導覽列-->
+        <header>
+            <a class="brand" href="index.html">期刊統計 <small>Journal Statisitics</small></a>
+            <!--選單(首頁 查詢 結果) active目前選擇的頁面-->
+            <nav>
+                <a href="index.html" class="active">首頁</a>
+                <a href="query.html">查詢</a>
+                <a href="result.html">結果</a>
+
+            </nav>
+        </header>
+        <main>
+            <!--上半部(期刊列表以上)-->
+            <section class="hero">
+                <div>
+                    <p class="range">2005 ~ 2025</p>
+                    <h1>期刊統計</h1>
+                    <a class="btn" href="query.html">開始查詢 →</a>
+
+                </div>
+                <div class="stats">
+                    <div class="stat s1"><b id="journalCount">6</b><span>本期刊</span></div>
+                    <div class="stat s2"><b id="yearCount">21</b><span>年資料</span></div>
+                    <div class="stat s3"><b>TOP 3</b><span>每年前三名國家</span></div>
+                </div>
+                
+            </section>
+
+             <!--期刊列表 id用來計入期刊數量-->
+            <h2 class="list-head">
+                <span>期刊列表</span>
+                <i></i>
+                <span id="listCount"></span>
+            </h2>
+            <!--期刊卡片-->
+            <div class="journals" id="journals"></div>
+        </main>
+
+        <!--連結javascipt-->
+        <script src="script.js"></script>
+    </body>
+</html>
