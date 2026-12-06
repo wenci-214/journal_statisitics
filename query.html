@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" contant="width=device-width, initial-scale=1.0">
+        <title>查詢 - 期刊統計</title>
+        <link rel="Stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <a class="brand" href="index.html">期刊統計 <small>JOURNAL STATISTICS</small></a>
+            <nav>
+            <a href="index.html">首頁</a>
+            <a href="query.html" class="active">查詢</a>
+            <a href="result.html">結果</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="ptitle">
+                <a class="back" href="index.html" aria-label="回首頁">←</a>
+                <div>
+                    <small id="fullName"></small>
+                    <h1 id="title"></h1>
+                </div>
+            </div>
+
+            <!-- form 預設用 GET，送出後網址會自動變成 result.html?journal=...&start=...  -->
+            <form id="queryForm" action="result.html" method="get" class="qgrid">
+                <input type="hidden" name="journal" id="journalInput">
+
+                <section class="panel">
+                    <div class="step"><em>STEP 1</em><h2>選擇年分</h2></div>
+                    <div class="row">
+                        <div>
+                            <label for="start">起始年</label>
+                            <select id="start" name="start" required></select>
+                        </div>
+                        <div>
+                            <label for="end">結束年</label>
+                            <select id="end" name="end" required></select>
+                        </div>
+                    </div>
+
+                    <div class="step"><em>STEP 2</em><h2>選擇兩個國家</h2></div>
+                    <div class="vs">
+                        <div class="pick">
+                            <label for="a">第一個國家</label>
+                            <select id="a" name="a" required></select>
+                        </div>
+                        <b>VS</b>
+                        <div class="pick">
+                            <label for="b">第二個國家</label>
+                            <select id="b" name="b" required></select>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="summary">
+                    <h2>你的查詢</h2>
+                    <div class="item"><span class="label">期刊</span><b id="sJournal"></b></div>
+                    <div class="item"><span class="label">年份</span><b><span id="sStart">年份</span> ~ <span id="sEnd">年份</span></b></div>
+                    <div class="item"><span class="label">國家</span><b><span id="sA">國家</span> VS <span id="sB">國家</span></b></div>
+                    <button class="btn" id="submitBtn" type="submit" disabled>開始查詢 →</button>
+                    <p class="hint" id="hint"></p>
+                </aside>
+            </form>
+        </main>
+
+        <script src="common.js"></script>
+        <script src="query.js"></script>
+    </body>
+</html>
