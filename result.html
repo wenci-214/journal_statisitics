@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>查詢結果 - 期刊統計</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">期刊統計 <small>JOURNAL STATISTICS</small></a>
+    <nav>
+      <a href="index.html">首頁</a>
+      <a href="query.html">查詢</a>
+      <a href="result.html" class="active">結果</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="ptitle">
+      <a class="back" id="backBtn" href="query.html" aria-label="回查詢">←</a>
+      <div>
+        <small id="fullName"></small>
+        <h1>查詢結果</h1>
+      </div>
+    </div>
+
+    <!-- 對決卡 + TOP1~3 -->
+    <section class="duel">
+      <div class="country a">
+        <small>國家</small>
+        <h2 id="nameA"></h2>
+        <span class="tag" id="tagA"></span>
+      </div>
+      <b class="vsl">VS</b>
+      <div class="country b">
+        <small>國家</small>
+        <h2 id="nameB"></h2>
+        <span class="tag" id="tagB"></span>
+      </div>
+      <div class="tops" id="tops"></div>
+    </section>
+
+    <!-- 每年篇數 -->
+    <section class="chart">
+      <h2>每年篇數</h2>
+      <div class="yr head"><span></span><span id="headA"></span><span id="headB"></span></div>
+      <div id="rows"></div>
+    </section>
+
+    <p class="note">資料：重要期刊統計資料，只記錄每年前三名國家</p>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="result.js"></script>
+</body>
+</html>
