@@ -330,6 +330,10 @@ select {
   font-size: 10px;
   font-weight: 900;
   white-space: nowrap;
+  /*卡片動畫*/
+  width: var(--w);                                   /* 目標寬度，從變數讀 */
+  animation: grow .6s ease-out both;                 /* 套用動畫 */
+  animation-delay: calc(var(--i, 0) * 80ms);         /* 每一列晚 0.08 秒 */
 }
 .fill.a { background: var(--ink); color: #fff; }
 .fill.b { background: var(--yellow); color: var(--ink); }
@@ -361,4 +365,74 @@ select {
   .yr.head { display: none; }
   .yr .year { grid-row: span 2; }
   .chart { padding: 20px; }
+}
+
+@keyframes grow {
+  /*直接用元素本來的寬度（var(--w)）*/
+  from { width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill { animation: none; }   /* 系統設定了「減少動態效果」的人就不播動畫 */
+}
+
+.rank {
+  margin-top: 30px;
+  padding: 26px 32px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--ink);
+}
+.rank h2 { margin: 0 0 16px; font-size: 20px; }
+.rank h2 small { margin-left: 8px; font-size: 12px; font-weight: 700; color: #8a6aa0; }
+.rank ol { margin: 0; padding: 0; list-style: none; }
+
+.rank li {
+  display: grid;
+  grid-template-columns: 36px 90px 1fr 56px 90px;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+}
+.rank li.empty { display: block; text-align: center; color: #8a6aa0; }
+.rank .no {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-weight: 900;
+  background: var(--bg);
+}
+.rank li:nth-child(1) .no { background: var(--yellow); }   /* 第 1 名金色 */
+.rank .cname { font-weight: 900; }
+.rank .meter {
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fffafc;
+  overflow: hidden;
+}
+.rank .meter-fill {
+  height: 100%;
+  width: var(--w);
+  background: var(--teal);
+  animation: grow .6s ease-out both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+.rank .num { font-size: 22px; font-weight: 900; text-align: right; }
+.rank .num small { font-size: 11px; margin-left: 2px; }
+.rank .sub { font-size: 12px; font-weight: 700; color: #8a6aa0; }
+
+/* 查詢的兩個國家，用對決卡的顏色標出 */
+.rank li.is-a { background: #efe6f5; border-color: var(--ink); }
+.rank li.is-b { background: #fff3c4; border-color: var(--ink); }
+
+@media (max-width: 860px) {
+  .rank { padding: 20px; }
+  .rank li { grid-template-columns: 30px 1fr 50px; }
+  .rank .meter, .rank .sub { display: none; }
 }
