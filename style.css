@@ -1,4 +1,3 @@
-
 /*顏色變數*/
 :root{
     --bg: #ffecf1;
@@ -23,6 +22,9 @@ header {
     background: #fff;
     display: flex;  /*彈性排版*/
     justify-content: space-between;  /*負責決定子元素在左右方向上的分配 子元素靠左右*/
+    align-items: center;   
+    flex-wrap: wrap;
+    gap: 10px;             
     padding: 14px 24px;
 }
 
@@ -32,11 +34,12 @@ header {
 nav a 導覽列所有連結外觀
 nav a.ative 目前所在頁面的高亮外觀
 */
-.brand { font-weight: 900; font-size: 20px; color: var(--ink); text-decoration: none; }
+.brand { font-weight: 900; font-size: 20px; color: var(--ink); text-decoration: none; white-space: nowrap; } /*【修改】標題不斷行*/
 .brand small { font-size: 11px; color: var(--teal); }
-nav a { padding: 6px 16px; border-radius: 99px; color: var(--ink); text-decoration: none; }
+nav a { padding: 6px 16px; border-radius: 99px; color: var(--ink); text-decoration: none; white-space: nowrap; } /*【修改】按鈕文字不斷行*/
 nav a.active { background: #d8f3ef; border: 2px solid var(--ink); }
 
+nav { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px 4px; }
 /*<main>標籤 版面寬度與置中留白*/
 main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
 
@@ -208,10 +211,12 @@ select {
     background-image: none;
   }
   select::picker-icon {
-    position: absolute;
-    right: 16px;
-    color: var(--ink);
-    transition: rotate .2s;
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  translate: 0 -50%;      
+  color: var(--ink);
+  transition: rotate .2s;
   }
   select:open::picker-icon { rotate: 180deg; }
 
@@ -361,4 +366,54 @@ select {
   .yr.head { display: none; }
   .yr .year { grid-row: span 2; }
   .chart { padding: 20px; }
+}
+
+
+/* ===== 匯入頁 ===== */
+
+/* 選檔區：白底圓角框，和 STEP 3 之間留空 */
+#file {
+  display: block;
+  width: 100%;
+  margin-bottom: 34px;
+  padding: 12px 16px;
+  background: #fff;
+  color: var(--ink);
+  border: 2.5px dashed var(--ink);
+  border-radius: 20px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 裡面的「Choose File」按鈕，改成黃色圓角 */
+#file::file-selector-button {
+  margin-right: 14px;
+  padding: 6px 18px;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* 顯示檔案內容的區塊 */
+#output {
+  margin: 0;
+  padding: 16px 20px;
+  background: #fff;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  font-size: 14px;
+  overflow-x: auto;   /* 太寬時在框裡左右捲，不會撐破版面 */
+}
+
+/*【修改】視窗寬度 760px 以下：標題、副標、選單按鈕都縮小一點，盡量維持同一排*/
+@media (max-width: 760px) {
+  .brand { font-size: 17px; }
+  .brand small { font-size: 9px; }
+  nav a { padding: 6px 10px; font-size: 14px; }
 }

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>匯入資料 - 期刊統計</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">期刊統計 <small>JOURNAL STATISTICS</small></a>
+    <nav>
+      <a href="index.html">首頁</a>
+      <a href="query.html">查詢</a>
+      <a href="result.html">結果</a>
+      <a href="import.html" class="active">匯入資料</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="ptitle">
+      <a class="back" href="index.html" aria-label="回首頁">←</a>
+      <div>
+        <h1>匯入資料</h1>
+      </div>
+    </div>
+
+    <section class="panel">
+      <!-- STEP 1：選期刊 -->
+      <div class="step"><em>STEP 1</em><h2>匯入到哪本期刊</h2></div>
+      <div class="row">
+        <div>
+          <label for="journal">期刊</label>
+          <select id="journal"></select>
+        </div>
+      </div>
+
+      <!-- STEP 2：選檔案 -->
+      <div class="step"><em>STEP 2</em><h2>選擇 CSV 檔</h2></div>
+      <input type="file" id="file" accept=".csv">
+
+      <!-- STEP 3：顯示讀到的內容 -->
+      <div class="step"><em>STEP 3</em><h2>確認內容</h2></div>
+      <pre id="output">還沒選檔案</pre>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="import.js"></script>
+</body>
+</html>
