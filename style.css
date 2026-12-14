@@ -335,6 +335,10 @@ select {
   font-size: 10px;
   font-weight: 900;
   white-space: nowrap;
+  /*卡片動畫*/
+  width: var(--w);                                   /* 目標寬度，從變數讀 */
+  animation: grow .6s ease-out both;                 /* 套用動畫 */
+  animation-delay: calc(var(--i, 0) * 80ms);         /* 每一列晚 0.08 秒 */
 }
 .fill.a { background: var(--ink); color: #fff; }
 .fill.b { background: var(--yellow); color: var(--ink); }
@@ -366,54 +370,4 @@ select {
   .yr.head { display: none; }
   .yr .year { grid-row: span 2; }
   .chart { padding: 20px; }
-}
-
-
-/* ===== 匯入頁 ===== */
-
-/* 選檔區：白底圓角框，和 STEP 3 之間留空 */
-#file {
-  display: block;
-  width: 100%;
-  margin-bottom: 34px;
-  padding: 12px 16px;
-  background: #fff;
-  color: var(--ink);
-  border: 2.5px dashed var(--ink);
-  border-radius: 20px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* 裡面的「Choose File」按鈕，改成黃色圓角 */
-#file::file-selector-button {
-  margin-right: 14px;
-  padding: 6px 18px;
-  background: var(--yellow);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 99px;
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-/* 顯示檔案內容的區塊 */
-#output {
-  margin: 0;
-  padding: 16px 20px;
-  background: #fff;
-  color: var(--ink);
-  border: 2.5px solid var(--ink);
-  border-radius: 18px;
-  font-size: 14px;
-  overflow-x: auto;   /* 太寬時在框裡左右捲，不會撐破版面 */
-}
-
-/*【修改】視窗寬度 760px 以下：標題、副標、選單按鈕都縮小一點，盡量維持同一排*/
-@media (max-width: 760px) {
-  .brand { font-size: 17px; }
-  .brand small { font-size: 9px; }
-  nav a { padding: 6px 10px; font-size: 14px; }
 }
