@@ -19,3 +19,4 @@ async function readFile(file){
     const text=await file.text();
     $("output").textContent=text;
 }
+initImport();
