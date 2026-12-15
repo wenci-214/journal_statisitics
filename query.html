@@ -25,12 +25,23 @@
                 </div>
             </div>
 
-            <!-- form 預設用 GET，送出後網址會自動變成 result.html?journal=...&start=...  -->
-            <form id="queryForm" action="result.html" method="get" class="qgrid">
-                <input type="hidden" name="journal" id="journalInput">
+            <div class="tabs">
+                <button type="button" class="tab active" data-mode="compare">兩國比較</button>
+                <button type="button" class="tab" data-mode="country">單一國家</button>
+            </div>
 
+            <!-- 兩國比較：期刊、年份、國家都由使用者選 -->
+            <form id="queryForm" action="result.html" method="get" class="qgrid">
                 <section class="panel">
-                    <div class="step"><em>STEP 1</em><h2>選擇年分</h2></div>
+                    <div class="step"><em>STEP 1</em><h2>選擇期刊</h2></div>
+                    <div class="row one">
+                        <div>
+                            <label for="journal">期刊</label>
+                            <select id="journal" name="journal" required></select>
+                        </div>
+                    </div>
+
+                    <div class="step"><em>STEP 2</em><h2>選擇年分</h2></div>
                     <div class="row">
                         <div>
                             <label for="start">起始年</label>
@@ -42,7 +53,7 @@
                         </div>
                     </div>
 
-                    <div class="step"><em>STEP 2</em><h2>選擇兩個國家</h2></div>
+                    <div class="step"><em>STEP 3</em><h2>選擇兩個國家</h2></div>
                     <div class="vs">
                         <div class="pick">
                             <label for="a">第一個國家</label>
@@ -58,11 +69,47 @@
 
                 <aside class="summary">
                     <h2>你的查詢</h2>
-                    <div class="item"><span class="label">期刊</span><b id="sJournal"></b></div>
+                    <div class="item"><span class="label">期刊</span><b id="sJournal">期刊</b></div>
                     <div class="item"><span class="label">年份</span><b><span id="sStart">年份</span> ~ <span id="sEnd">年份</span></b></div>
                     <div class="item"><span class="label">國家</span><b><span id="sA">國家</span> VS <span id="sB">國家</span></b></div>
                     <button class="btn" id="submitBtn" type="submit" disabled>開始查詢 →</button>
                     <p class="hint" id="hint"></p>
+                </aside>
+            </form>
+
+            <!-- 單一國家：六本期刊 -->
+            <form id="countryForm" action="result.html" method="get" class="qgrid" hidden>
+                <input type="hidden" name="mode" value="country">
+
+                <section class="panel">
+                    <div class="step"><em>STEP 1</em><h2>選擇國家</h2></div>
+                    <div class="row one">
+                        <div>
+                            <label for="cCountry">國家</label>
+                            <select id="cCountry" name="country" required></select>
+                        </div>
+                    </div>
+
+                    <div class="step"><em>STEP 2</em><h2>選擇年分</h2></div>
+                    <div class="row">
+                        <div>
+                            <label for="cStart">起始年</label>
+                            <select id="cStart" name="start" required></select>
+                        </div>
+                        <div>
+                            <label for="cEnd">結束年</label>
+                            <select id="cEnd" name="end" required></select>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="summary">
+                    <h2>你的查詢</h2>
+                    <div class="item"><span class="label">國家</span><b id="cSCountry">國家</b></div>
+                    <div class="item"><span class="label">年份</span><b><span id="cSStart">年份</span> ~ <span id="cSEnd">年份</span></b></div>
+                    <div class="item"><span class="label">期刊</span><b>全部 6 本</b></div>
+                    <button class="btn" id="cSubmit" type="submit" disabled>開始查詢 →</button>
+                    <p class="hint" id="cHint"></p>
                 </aside>
             </form>
         </main>

@@ -4,6 +4,7 @@ async function initResult() {
 
   // 1. 讀網址參數
   const p = new URLSearchParams(location.search);
+  if (p.get("mode") === "country") { renderCountry(data, p, $); return; }
   const journal = data.journals.find(j => j.id === p.get("journal"));
   const start = +p.get("start"), end = +p.get("end");
   const a = p.get("a"), b = p.get("b");
@@ -29,10 +30,8 @@ async function initResult() {
 
   // 查某國家某一年的名次與篇數，沒進前三回傳 null
   function lookup(year, code) {
-    const top3 = top3All[year];
-    if (!top3) return null;
-    const i = top3.findIndex(item => item[0] === code);
-    return i < 0 ? null : { rank: i + 1, count: top3[i][1] };
+    const r = lookupCount(journal, year, code);
+    return r === "nodata" ? null : r;
   }
 
   // 3. 統計: 上榜幾次、TOP1/2/3 各幾次
@@ -41,7 +40,7 @@ async function initResult() {
     let onList = 0;
     years.forEach(y => {
       const r = lookup(y, code);
-      if (r) { times[r.rank - 1]++; onList++; }
+      if (r && r.rank) { if (r.rank <= 3) times[r.rank - 1]++; onList++; }
     });
     return { times, onList };
   }
@@ -71,7 +70,8 @@ async function initResult() {
     const r = lookup(year, code);
     if (!r) return `<div><span class="none">${code} 未進前三</span></div>`;
     const width = (r.count / max) * 100;
-    return `<div><div class="fill ${side}" style="--w:${width}%">${r.count}-TOP${r.rank}</div></div>`;
+    const label = r.rank ? `${r.count}-TOP${r.rank}` : `${r.count}`;   // 台灣沒進榜時只顯示篇數
+    return `<div><div class="fill ${side}" style="--w:${width}%">${label}</div></div>`;
   }
 
   $("rows").innerHTML = years.map((y, i) => `
@@ -123,6 +123,97 @@ async function initResult() {
         </li>`;
     }).join("");
   }
+}
+
+// 查某期刊某年某國家的篇數與名次。沒資料回傳 "nodata"，沒進榜回傳 null
+// function countryLookup(journal, year, code) {
+//   const top = (journal.top3 || {})[year];
+//   if (!top) return "nodata";
+//   const item = top.find(it => it[0] === code);
+//   if (!item) return null;
+//   // 名次 = 篇數比它多的國家數 + 1（並列同名次）
+//   const rank = 1 + top.filter(it => it[1] > item[1]).length;
+//   return { count: item[1], rank };
+// }
+
+function renderCountry(data, p, $) {
+  const code = p.get("country");
+  const start = +p.get("start"), end = +p.get("end");
+  if (!data.countries[code] || !start || !end || start > end) {
+    location.replace("query.html?mode=country");
+    return;
+  }
+
+  // 隱藏兩國比較的版面，顯示國家版面
+  document.querySelectorAll(".duel, section.chart, section.rank, main > .note")
+    .forEach(el => el.style.display = "none");
+  $("countryArea").hidden = false;
+  $("fullName").textContent = "單一國家 × 六本期刊";
+  $("backBtn").href = "query.html?mode=country";
+
+  const name = data.countries[code];
+  const journals = data.journals;
+  const years = [];
+  for (let y = end; y >= start; y--) years.push(y);   // 新到舊
+
+  // 每本期刊的統計
+  const stats = journals.map(j => {
+    let papers = 0, onList = 0, top1 = 0, withData = 0;
+    years.forEach(y => {
+      const r = lookupCount(j, y, code);
+      if (r === "nodata") return;
+      withData++;
+      if (r) {
+        papers += r.count;
+        if (r.rank) { onList++; if (r.rank === 1) top1++; }
+      }
+    });
+    return { papers, onList, top1, withData };
+  });
+
+  // 最大篇數：決定格子顏色深淺
+  let max = 1;
+  journals.forEach(j => years.forEach(y => {
+    const r = lookupCount(j, y, code);
+    if (r && r !== "nodata" && r.count > max) max = r.count;
+  }));
+
+  // 上方三張摘要卡
+  const totalPapers = stats.reduce((s, x) => s + x.papers, 0);
+  const totalOnList = stats.reduce((s, x) => s + x.onList, 0);
+  const bestIdx = stats.reduce((bi, x, i) => x.papers > stats[bi].papers ? i : bi, 0);
+  $("cCards").innerHTML = `
+    <div class="ci c1"><small>${name} 記錄到的總篇數</small><b>${totalPapers}</b></div>
+    <div class="ci c2"><small>上榜次數（期刊 × 年）</small><b>${totalOnList}</b></div>
+    <div class="ci c3"><small>篇數最多的期刊</small><b>${stats[bestIdx].papers > 0 ? journals[bestIdx].id : "—"}</b></div>
+  `;
+
+  // 表格
+  const head = `<thead><tr><th class="ycol">年份</th>${
+    journals.map(j => `<th title="${j.fullName || j.fullname || j.id}">${j.id}</th>`).join("")
+  }</tr></thead>`;
+
+  function cell(j, y) {
+    const r = lookupCount(j, y, code);
+    if (r === "nodata") return `<td><span class="none">無資料</span></td>`;
+    if (!r) return `<td><span class="none">未進前三</span></td>`;
+    const lv = r.count === 0 ? 0 : Math.max(1, Math.ceil((r.count / max) * 4));
+    const badge = r.rank ? `<span class="rk r${Math.min(r.rank, 3)}">TOP${r.rank}</span>` : "";
+    return `<td class="hit lv${lv}"><b>${r.count}</b>${badge}</td>`;
+  }
+
+  const body = years.map(y =>
+    `<tr><th class="ycol">${y}</th>${journals.map(j => cell(j, y)).join("")}</tr>`
+  ).join("");
+
+  const foot = `<tfoot>
+    <tr><th class="ycol">總篇數</th>${stats.map(s => `<td><b>${s.papers}</b></td>`).join("")}</tr>
+    <tr><th class="ycol">上榜年數</th>${stats.map(s => `<td>${s.onList} / ${s.withData}</td>`).join("")}</tr>
+    <tr><th class="ycol">TOP1 次數</th>${stats.map(s => `<td>${s.top1}</td>`).join("")}</tr>
+  </tfoot>`;
+
+  $("cTable").innerHTML = head + `<tbody>${body}</tbody>` + foot;
+  $("cTableSub").textContent = `${name}，${start}～${end}`;
 }
 
 initResult();

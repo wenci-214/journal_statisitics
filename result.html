@@ -54,7 +54,15 @@
       <ol id="rankList"></ol>
     </section>
 
-    <p class="note">資料：重要期刊統計資料，只記錄每年前三名國家</p>
+        <!-- 單一國家結果（mode=country 才會顯示） -->
+    <div id="countryArea" hidden>
+      <section class="cinfo" id="cCards"></section>
+
+      <section class="cpanel">
+        <h2>每年各期刊篇數 <small id="cTableSub"></small></h2>
+        <div class="scroll"><table id="cTable"></table></div>
+      </section>
+    </div>
   </main>
 
   <script src="common.js"></script>
