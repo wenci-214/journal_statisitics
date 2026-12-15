@@ -88,12 +88,12 @@ async function initResult() {
 
     years.forEach(y => {
       const top3 = top3All[y];
-      if (!top3) return;                       // 沒資料的年份跳過
-      top3.forEach(([code, count], i) => {
+      if (!top3) return;
+      top3.forEach(([code, count]) => {
         if (!stats[code]) stats[code] = { code, onList: 0, t1: 0, papers: 0 };
         stats[code].onList++;
         stats[code].papers += count;
-        if (i === 0) stats[code].t1++;
+        if (rankOf(top3, code) === 1) stats[code].t1++;
       });
     });
 
@@ -124,17 +124,6 @@ async function initResult() {
     }).join("");
   }
 }
-
-// 查某期刊某年某國家的篇數與名次。沒資料回傳 "nodata"，沒進榜回傳 null
-// function countryLookup(journal, year, code) {
-//   const top = (journal.top3 || {})[year];
-//   if (!top) return "nodata";
-//   const item = top.find(it => it[0] === code);
-//   if (!item) return null;
-//   // 名次 = 篇數比它多的國家數 + 1（並列同名次）
-//   const rank = 1 + top.filter(it => it[1] > item[1]).length;
-//   return { count: item[1], rank };
-// }
 
 function renderCountry(data, p, $) {
   const code = p.get("country");

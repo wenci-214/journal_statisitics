@@ -10,6 +10,9 @@
 /*框線與內距算在元件總高內 避免超出螢幕*/
 *{box-sizing: border-box;}
 
+/*【修正】讓 hidden 屬性優先於 display:grid / flex。原本在檔案裡寫了兩次，合併成這一條放最上面*/
+[hidden] { display: none !important; }
+
 /*預設樣式*/
 body {
     margin: 0;  /*消除瀏覽器預設留白*/
@@ -502,7 +505,7 @@ select {
 }
 .preview thead th { background: var(--yellow); }                         /* 標題列黃色 */
 .preview tr:last-child th, .preview tr:last-child td { border-bottom: 0; } /* 最後一列不要底線 */
-.empty { margin: 0; padding: 22px; text-align: center; color: #8a6aa0; font-weight: 700; }
+.preview .empty { margin: 0; padding: 22px; text-align: center; color: #8a6aa0; font-weight: 700; } /*【修正】原本只寫 .empty，會連結果頁的 .rank li.empty 一起改到，限定在預覽表裡*/
 
 /* 確認匯入：靠右，提示文字在按鈕左邊 */
 .actions {
@@ -514,14 +517,10 @@ select {
 }
 .actions .hint { margin: 0; color: #d8f3ef; }   /* 綠底上用淺色字才看得清楚 */
 .actions .btn { cursor: pointer; font: inherit; font-weight: 700; }
-  font-size: 14px;
-  overflow-x: auto;   /* 太寬時在框裡左右捲，不會撐破版面 */
-}
+/*【修正】這裡原本殘留了舊的 #output 規則碎片（font-size / overflow-x / 多一個 }），
+  沒有選擇器，會讓瀏覽器把下面那條 [hidden] 規則一起丟掉，已刪除*/
 
 /* ===== 單一國家查詢 ===== */
-
-/* 讓 hidden 屬性優先於 display:grid */
-[hidden] { display: none !important; }
 
 /* 查詢頁上方的切換按鈕 */
 .tabs { display: flex; gap: 10px; margin-bottom: 24px; }
@@ -582,16 +581,7 @@ select {
 #cTable tfoot tr:first-child th, #cTable tfoot tr:first-child td { border-top: 3px dotted var(--ink); padding-top: 12px; }
 #cTable tfoot td b { font-size: 18px; }
 
-.cnote {
-  display: inline-block;
-  margin: 26px 0 0;
-  padding: 16px 28px;
-  border: 1.5px dashed #8a6aa0;
-  border-radius: 16px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #8a6aa0;
-}
+/*【修正】.cnote 原本這裡寫了一次、首頁區又寫了一次，後面那條會蓋掉這條，所以刪掉這條，只留下面那條*/
 
 @media (max-width: 860px) {
   .cinfo { grid-template-columns: 1fr; }
@@ -602,7 +592,6 @@ select {
 #cTable td.lv0 { background: #fff; color: #8a6aa0; }
 
 /* ===== 首頁：期刊詳細資料 ===== */
-[hidden] { display: none !important; }
 
 /* 期刊卡片改成 button 後，補回外觀 */
 .jcard { font: inherit; text-align: left; cursor: pointer; }

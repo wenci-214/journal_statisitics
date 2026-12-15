@@ -1,7 +1,29 @@
+// 讀資料：先讀 data.json，再把匯入的資料合併進去
 async function loadData() {
   const res = await fetch("data.json");
-  return await res.json();
+  const data = await res.json();
+  mergeImported(data, getImported());
+  return data;
 }
+
+// 把匯入的資料合併進 data
+function mergeImported(data, imported) {
+  for (const id in imported) {
+    const journal = data.journals.find(j => j.id === id);
+    if (!journal) continue;   // data.json 裡沒有這本期刊就跳過
+
+    if (!journal.top3) journal.top3 = {};
+    // 同一年兩邊都有 → 用匯入的蓋掉原本的
+    Object.assign(journal.top3, imported[id].top3);
+
+    // 有新的年份（例如 2026）就把年份範圍撐大
+    for (const year in imported[id].top3) {
+      data.yearRange[0] = Math.min(data.yearRange[0], Number(year));
+      data.yearRange[1] = Math.max(data.yearRange[1], Number(year));
+    }
+  }
+}
+
 // ===== 匯入資料用：存在瀏覽器的 localStorage =====
 const IMPORT_KEY = "importedJournals";   // 存的時候用的名字
 
@@ -18,6 +40,18 @@ function getImported() {
 // 把資料存回去
 function saveImported(imported) {
   localStorage.setItem(IMPORT_KEY, JSON.stringify(imported));
+}
+
+// 【搬過來】原本在 import.js，搬到這裡讓每一頁都能用
+// 算某國在這一年的名次，沒上榜回傳 0
+// 規則：把「不重複的篇數」由大到小排，篇數一樣就是同名次，下一個接著排
+// 例：[["US",25],["CA",10],["IL",8],["DE",10]] → US 1、CA 2、DE 2、IL 3
+function rankOf(list, code) {
+  const item = list.find(x => x[0] === code);
+  if (!item) return 0;
+  const counts = [...new Set(list.map(x => x[1]))].sort((a, b) => b - a);
+  return counts.indexOf(item[1]) + 1;
+}
 
 const FIRST_YEAR = 2005;   // 對應 data.yearRange[0]
 
@@ -32,8 +66,9 @@ function lookupCount(journal, year, code) {
 
   const item = top ? top.find(it => it[0] === code) : null;
   if (item) {
-    // 名次 = 篇數比它多的國家數 + 1（並列同名次）
-    return { count: item[1], rank: 1 + top.filter(it => it[1] > item[1]).length };
+    // 【修改】名次改用 rankOf：並列同名次，下一個接著排（1、2、2、3）
+    // 原本是「篇數比它 多的國家數 + 1」，會變成 1、2、2、4，跟 data.json 的記法對不上
+    return { count: item[1], rank: rankOf(top, code) };
   }
   if (extra !== undefined) return { count: extra, rank: null };
   return null;

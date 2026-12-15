@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 
 let DATA = null;
-let parsed = null;
+let parsed = null;   // 解析成功的資料，有錯誤就是 null
 
 async function initImport(){
     DATA = await loadData();
@@ -10,11 +10,12 @@ async function initImport(){
     .map(j => `<option value="${j.id}">${j.id}</option>`)
     .join("");
 
+    // 點按鈕、打開選檔視窗之前先清空，這樣選同一個檔案也會觸發 change
     $("file").addEventListener("click", e => {
         e.target.value = "";
     });
 
-    $("file").addEventListener("change",e=>{
+    $("file").addEventListener("change", e => {
         readFile(e.target.files[0]);
     });
 
@@ -32,12 +33,7 @@ async function readFile(file){
     updateButton();
 }
 
-function rankOf(list, code){
-    const item = list.find(x => x[0]===code);
-    if(!item)return 0;
-    const counts = [...new Set(list.map(x => x[1]))].sort((a,b)=>b-a);
-    return counts.indexOf(item[1])+1;
-}
+// rankOf 已經搬到 common.js
 
 function parseCSV(text){
     const msgs=[];
@@ -102,6 +98,7 @@ function parseCSV(text){
         msgs.push(["err", "檔案裡沒有任何資料列"]);
     }
 
+    // 每年只留前三名（並列算同名次），由多到少排好
     for(const year in top3){
         const all = top3[year];
         top3[year]=all
@@ -122,6 +119,7 @@ function parseCSV(text){
     return { top3: hasError ? null : top3, msgs };
 }
 
+// 畫預覽表：年份由新到舊，TOP1~3 各一欄，並列用「、」接起來
 function renderPreview(top3){
     if(!top3){
         $("preview").innerHTML = `<p class="empty">檔案有錯誤，請看下面的訊息</p>`;
@@ -153,18 +151,20 @@ function showMessages(msgs) {
         .join("");
 }
 
+// 有成功解析的資料才能按，不能按時說原因
 function updateButton(){
     $("importBtn").disabled = !parsed;
     $("hint").textContent = parsed ? "" : "請先選一個沒有錯誤的 CSV";
 }
 
+// 按下確認匯入：存進 localStorage，然後跳到查詢頁
 function doImport(){
     const id = $("journal").value;
     const journal = DATA.journals.find(j => j.id === id);
     const years = Object.keys(parsed);
 
     // 這本期刊已經有的年份，先問使用者要不要取代
-    const overlap = years.filter(y => journal.top3[y]);
+    const overlap = years.filter(y => (journal.top3 || {})[y]);
     if(overlap.length > 0){
         const ok = confirm(`${id} 已經有 ${overlap.join("、")} 年的資料，要用新的取代嗎？`);
         if(!ok) return;   // 按取消就什麼都不做
