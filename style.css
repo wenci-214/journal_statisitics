@@ -665,3 +665,74 @@ select {
   .detail { padding: 20px; }
   .dhead h2 { font-size: 32px; }
 }
+
+/* 標題列太窄時可以換行（結果頁多了下載按鈕） */
+.ptitle { flex-wrap: wrap; }
+
+/* 白底按鈕 */
+.btn-light { background: #fff; color: var(--ink); }
+
+/* 結果頁：下載按鈕推到標題列最右邊 */
+.export { margin-left: auto; cursor: pointer; font: inherit; font-weight: 700; }
+
+/* 匯入頁：檔案拖到框上時變色 */
+#file.over { background: #d8f3ef; border-style: solid; }
+
+/* 匯入頁：綠色面板上的小提示 */
+.tip { margin: -6px 0 12px; font-size: 13px; line-height: 1.6; color: #d8f3ef; }
+
+/* 長得像連結的按鈕 */
+.linkbtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 800;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.linkbtn.danger { color: #c2185b; }
+
+/* 匯入頁：已匯入的資料 */
+.imported {
+  margin-top: 30px;
+  padding: 24px 28px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 0 6px 0 var(--ink);
+}
+.ihead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.ihead h2 { margin: 0; font-size: 18px; }
+.ilist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ilist li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+}
+.ilist b { font-size: 16px; }
+.ilist .yrs { flex: 1; font-size: 13px; font-weight: 700; color: #8a6aa0; }
+.ilist .del {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 14px;
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.ilist li.none-yet {
+  justify-content: center;
+  background: none;
+  border: 1.5px dashed #8a6aa0;
+  color: #8a6aa0;
+  font-weight: 700;
+}

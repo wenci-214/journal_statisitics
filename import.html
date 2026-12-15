@@ -37,17 +37,31 @@
 
       <!-- STEP 2：選檔案 -->
       <div class="step"><em>STEP 2</em><h2>選擇 CSV 檔</h2></div>
+      <p class="tip">
+        可以按按鈕選檔，或直接把檔案拖進框裡。不知道怎麼寫？
+        <button type="button" class="linkbtn" id="templateBtn">下載 <span id="tplName">TALG</span> 目前的資料當範本</button>
+      </p>
       <input type="file" id="file" accept=".csv">
+
       <!-- STEP 3：顯示讀到的內容 -->
       <div class="step"><em>STEP 3</em><h2>確認內容</h2></div>
       <div class="preview" id="preview">
         <p class="empty">還沒選檔案</p>
       </div>
       <ul class="msgs" id="msgs"></ul>
+
       <div class="actions">
         <p class="hint" id="hint">請先選一個沒有錯誤的 CSV</p>
         <button class="btn" id="importBtn" type="button" disabled>確認匯入 ✓</button>
       </div>
+    </section>
+
+    <section class="imported">
+      <div class="ihead">
+        <h2>已匯入的資料</h2>
+        <button type="button" class="linkbtn danger" id="clearAll">全部清除</button>
+      </div>
+      <ul class="ilist" id="importedList"></ul>
     </section>
   </main>
 

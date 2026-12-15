@@ -1,3 +1,21 @@
+// 【新增】記住上次的查詢，存在 localStorage
+// 格式：{ mode: "compare" 或 "country",
+//         compare: { journal, start, end, a, b },
+//         country: { country, start, end } }
+const LAST_KEY = "lastQuery";
+
+function loadLast() {
+  try {
+    return JSON.parse(localStorage.getItem(LAST_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveLast(last) {
+  localStorage.setItem(LAST_KEY, JSON.stringify(last));
+}
+
 function fillSelect(select, placeholder, items, selected) {
   // items 是 [value, 顯示文字] 的陣列
   select.innerHTML =
@@ -12,20 +30,25 @@ async function initQuery() {
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
 
+  const last = loadLast();         // 【新增】上次的查詢
+  const lc = last.compare || {};   // 上次的兩國比較
+  const lk = last.country || {};   // 上次的單一國家
+
   // 選項資料
-  const [first, last] = data.yearRange;
+  const [first, last_] = data.yearRange;
   const years = [];
-  for (let y = first; y <= last; y++) years.push([y, y]);
+  for (let y = first; y <= last_; y++) years.push([y, y]);
   const countries = Object.entries(data.countries);   // [["TW","台灣"], ...]
   const journals = data.journals.map(j =>
     [j.id, j.id + " - " + (j.fullName || j.fullname || "")]);
 
-  // ===== 兩國比較（期刊沒有預設，由使用者選；只有從首頁卡片點進來才會帶入） =====
-  fillSelect($("journal"), "期刊", journals, params.get("journal"));
-  fillSelect($("start"), "年份", years);
-  fillSelect($("end"), "年份", years);
-  fillSelect($("a"), "國家", countries);
-  fillSelect($("b"), "國家", countries);
+  // ===== 兩國比較 =====
+  // 【修改】最後一個參數：預設選上次的值；期刊如果網址有帶（從首頁點進來），以網址為主
+  fillSelect($("journal"), "期刊", journals, params.get("journal") || lc.journal);
+  fillSelect($("start"), "年份", years, lc.start);
+  fillSelect($("end"), "年份", years, lc.end);
+  fillSelect($("a"), "國家", countries, lc.a);
+  fillSelect($("b"), "國家", countries, lc.b);
 
   function update() {
     const j = $("journal").value;
@@ -49,10 +72,26 @@ async function initQuery() {
   ["journal", "start", "end", "a", "b"].forEach(id => $(id).addEventListener("change", update));
   update();
 
+  // 【新增】送出時記住這次選的
+  $("queryForm").addEventListener("submit", () => {
+    saveLast({
+      ...loadLast(),
+      mode: "compare",
+      compare: {
+        journal: $("journal").value,
+        start: $("start").value,
+        end: $("end").value,
+        a: $("a").value,
+        b: $("b").value
+      }
+    });
+  });
+
   // ===== 單一國家 =====
-  fillSelect($("cCountry"), "國家", countries);
-  fillSelect($("cStart"), "年份", years);
-  fillSelect($("cEnd"), "年份", years);
+  // 【修改】預設選上次的值
+  fillSelect($("cCountry"), "國家", countries, lk.country);
+  fillSelect($("cStart"), "年份", years, lk.start);
+  fillSelect($("cEnd"), "年份", years, lk.end);
 
   function updateCountry() {
     const c = $("cCountry").value, s = $("cStart").value, e = $("cEnd").value;
@@ -69,6 +108,19 @@ async function initQuery() {
   ["cCountry", "cStart", "cEnd"].forEach(id => $(id).addEventListener("change", updateCountry));
   updateCountry();
 
+  // 【新增】送出時記住這次選的
+  $("countryForm").addEventListener("submit", () => {
+    saveLast({
+      ...loadLast(),
+      mode: "country",
+      country: {
+        country: $("cCountry").value,
+        start: $("cStart").value,
+        end: $("cEnd").value
+      }
+    });
+  });
+
   // ===== 切換「兩國比較 / 單一國家」 =====
   function setMode(mode) {
     const isCountry = mode === "country";
@@ -81,7 +133,12 @@ async function initQuery() {
   }
   document.querySelectorAll(".tab").forEach(t =>
     t.addEventListener("click", () => setMode(t.dataset.mode)));
-  setMode(params.get("mode") === "country" ? "country" : "compare");
+
+  // 【修改】一開始顯示哪個模式：網址優先，沒有就用上次的
+  let mode = last.mode || "compare";
+  if (params.get("journal")) mode = "compare";           // 從首頁期刊卡片點進來
+  if (params.get("mode") === "country") mode = "country"; // 從單國結果頁按返回
+  setMode(mode);
 }
 
 initQuery();

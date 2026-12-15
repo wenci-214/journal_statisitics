@@ -42,7 +42,27 @@ function saveImported(imported) {
   localStorage.setItem(IMPORT_KEY, JSON.stringify(imported));
 }
 
-// 【搬過來】原本在 import.js，搬到這裡讓每一頁都能用
+// 【新增】把二維陣列下載成 CSV 檔（匯入頁的範本、結果頁的匯出都用這個）
+// rows 例：[["year","country","count"], [2026,"US",30], ...]
+function downloadCSV(filename, rows) {
+  // 欄位裡有逗號、雙引號或換行時，要用雙引號包起來，裡面的雙引號寫兩次
+  const esc = v => {
+    const s = String(v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const csv = rows.map(r => r.map(esc).join(",")).join("\n");
+
+  // ﻿ 開頭讓 Excel 知道是 UTF-8，中文才不會變亂碼
+  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+
+  // 做一個暫時的下載連結，點一下就下載
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 // 算某國在這一年的名次，沒上榜回傳 0
 // 規則：把「不重複的篇數」由大到小排，篇數一樣就是同名次，下一個接著排
 // 例：[["US",25],["CA",10],["IL",8],["DE",10]] → US 1、CA 2、DE 2、IL 3
@@ -66,8 +86,7 @@ function lookupCount(journal, year, code) {
 
   const item = top ? top.find(it => it[0] === code) : null;
   if (item) {
-    // 【修改】名次改用 rankOf：並列同名次，下一個接著排（1、2、2、3）
-    // 原本是「篇數比它 多的國家數 + 1」，會變成 1、2、2、4，跟 data.json 的記法對不上
+    // 名次用 rankOf：並列同名次，下一個接著排（1、2、2、3）
     return { count: item[1], rank: rankOf(top, code) };
   }
   if (extra !== undefined) return { count: extra, rank: null };

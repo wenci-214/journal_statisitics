@@ -1,3 +1,11 @@
+// 【新增】匯出用：某期刊某年某國家 → [篇數, 名次文字]
+function exportCell(journal, year, code) {
+  const r = lookupCount(journal, year, code);
+  if (r === "nodata") return ["", "無資料"];
+  if (!r) return ["", "未進前三"];
+  return [r.count, r.rank ? `TOP${r.rank}` : "未進前三"];
+}
+
 async function initResult() {
   const data = await loadData();
   const $ = id => document.getElementById(id);
@@ -88,11 +96,12 @@ async function initResult() {
 
     years.forEach(y => {
       const top3 = top3All[y];
-      if (!top3) return;
+      if (!top3) return;                       // 沒資料的年份跳過
       top3.forEach(([code, count]) => {
         if (!stats[code]) stats[code] = { code, onList: 0, t1: 0, papers: 0 };
         stats[code].onList++;
         stats[code].papers += count;
+        // 用名次判斷第一名，並列第一也會算到
         if (rankOf(top3, code) === 1) stats[code].t1++;
       });
     });
@@ -123,6 +132,13 @@ async function initResult() {
         </li>`;
     }).join("");
   }
+
+  // 7. 【新增】下載結果 CSV：每年兩國的篇數和名次
+  $("exportBtn").addEventListener("click", () => {
+    const rows = [["年份", `${nameA}篇數`, `${nameA}名次`, `${nameB}篇數`, `${nameB}名次`]];
+    years.forEach(y => rows.push([y, ...exportCell(journal, y, a), ...exportCell(journal, y, b)]));
+    downloadCSV(`${journal.id}_${a}_vs_${b}_${start}-${end}.csv`, rows);
+  });
 }
 
 function renderCountry(data, p, $) {
@@ -203,6 +219,13 @@ function renderCountry(data, p, $) {
 
   $("cTable").innerHTML = head + `<tbody>${body}</tbody>` + foot;
   $("cTableSub").textContent = `${name}，${start}～${end}`;
+
+  // 【新增】下載結果 CSV：每年 × 每本期刊的篇數和名次
+  $("exportBtn").addEventListener("click", () => {
+    const rows = [["年份", ...journals.flatMap(j => [`${j.id}篇數`, `${j.id}名次`])]];
+    years.forEach(y => rows.push([y, ...journals.flatMap(j => exportCell(j, y, code))]));
+    downloadCSV(`${code}_${start}-${end}.csv`, rows);
+  });
 }
 
 initResult();
