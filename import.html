@@ -38,10 +38,16 @@
       <!-- STEP 2：選檔案 -->
       <div class="step"><em>STEP 2</em><h2>選擇 CSV 檔</h2></div>
       <input type="file" id="file" accept=".csv">
-
       <!-- STEP 3：顯示讀到的內容 -->
       <div class="step"><em>STEP 3</em><h2>確認內容</h2></div>
-      <pre id="output">還沒選檔案</pre>
+      <div class="preview" id="preview">
+        <p class="empty">還沒選檔案</p>
+      </div>
+      <ul class="msgs" id="msgs"></ul>
+      <div class="actions">
+        <p class="hint" id="hint">請先選一個沒有錯誤的 CSV</p>
+        <button class="btn" id="importBtn" type="button" disabled>確認匯入 ✓</button>
+      </div>
     </section>
   </main>
 

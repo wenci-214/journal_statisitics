@@ -478,14 +478,39 @@ select {
   cursor: pointer;
 }
 
-/* 顯示檔案內容的區塊 */
-#output {
-  margin: 0;
-  padding: 16px 20px;
+/* 檢查結果：綠＝OK、黃＝提醒、粉紅＝錯誤 */
+.msgs { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.msgs li { padding: 8px 14px; border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.msgs .ok   { background: #e3f6ef; }
+.msgs .warn { background: #fff4d1; }
+.msgs .err  { background: #ffe0ea; }
+
+/* 預覽表的外框 */
+.preview {
   background: #fff;
   color: var(--ink);
   border: 2.5px solid var(--ink);
   border-radius: 18px;
-  font-size: 14px;
-  overflow-x: auto;   /* 太寬時在框裡左右捲，不會撐破版面 */
+  overflow-x: auto;              /* 太寬時在框裡左右捲 */
 }
+.preview table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.preview th, .preview td {
+  padding: 10px 16px;
+  text-align: left;
+  border-bottom: 1.5px solid #eadcf0;
+  white-space: nowrap;
+}
+.preview thead th { background: var(--yellow); }                         /* 標題列黃色 */
+.preview tr:last-child th, .preview tr:last-child td { border-bottom: 0; } /* 最後一列不要底線 */
+.empty { margin: 0; padding: 22px; text-align: center; color: #8a6aa0; font-weight: 700; }
+
+/* 確認匯入：靠右，提示文字在按鈕左邊 */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.actions .hint { margin: 0; color: #d8f3ef; }   /* 綠底上用淺色字才看得清楚 */
+.actions .btn { cursor: pointer; font: inherit; font-weight: 700; }
