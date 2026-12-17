@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+#【新增】這些是二進位檔，Git 不要動它們的內容
+*.pdf binary
+*.png binary
+*.jpg binary

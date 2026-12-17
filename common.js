@@ -1,7 +1,8 @@
-// 讀資料：先讀 data.json，再把匯入的資料合併進去
+// 讀資料：用 data.js 裡的 RAW_DATA，再把匯入的資料合併進去
 async function loadData() {
-  const res = await fetch("data.json");
-  const data = await res.json();
+  // 【修正】原本是 fetch("data.json")，雙擊打開（file://）時瀏覽器會擋掉，資料讀不到
+  // 改成直接用 data.js 的 RAW_DATA，Live Server 和雙擊打開都能用
+  const data = RAW_DATA;
   mergeImported(data, getImported());
   return data;
 }
@@ -42,7 +43,7 @@ function saveImported(imported) {
   localStorage.setItem(IMPORT_KEY, JSON.stringify(imported));
 }
 
-// 【新增】把二維陣列下載成 CSV 檔（匯入頁的範本、結果頁的匯出都用這個）
+// 把二維陣列下載成 CSV 檔（匯入頁的範本、結果頁的匯出都用這個）
 // rows 例：[["year","country","count"], [2026,"US",30], ...]
 function downloadCSV(filename, rows) {
   // 欄位裡有逗號、雙引號或換行時，要用雙引號包起來，裡面的雙引號寫兩次
@@ -52,8 +53,8 @@ function downloadCSV(filename, rows) {
   };
   const csv = rows.map(r => r.map(esc).join(",")).join("\n");
 
-  // ﻿ 開頭讓 Excel 知道是 UTF-8，中文才不會變亂碼
-  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+  // \uFEFF 開頭讓 Excel 知道是 UTF-8，中文才不會變亂碼
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
 
   // 做一個暫時的下載連結，點一下就下載
   const a = document.createElement("a");

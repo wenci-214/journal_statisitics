@@ -2,7 +2,8 @@
 <html lang="zh-Hant">
     <head>
         <meta charset="UTF-8"> 
-        <meta name="viewport" contant="width=device-width, initial-scale=1.0">
+        <!--【修正】contant → content-->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>journal_statisitics</title>
         <link rel="Stylesheet" href="style.css">
         
@@ -26,7 +27,8 @@
                     <p class="range">2005 ~ 2025</p>
                     <h1>期刊統計</h1>
                     <a class="btn" href="query.html">開始查詢 →</a>
-
+                    <!--【新增】下載原始資料 PDF-->
+                    <a class="btn btn-light" href="source.pdf" download>下載報告PDF ↓</a>
                 </div>
                 <div class="stats">
                     <div class="stat s1"><b id="journalCount">6</b><span>本期刊</span></div>
@@ -49,6 +51,7 @@
         </main>
 
         <!--連結javascipt-->
+        <script src="data.js"></script>
         <script src="common.js"></script>
         <script src="home.js"></script>
     </body>
